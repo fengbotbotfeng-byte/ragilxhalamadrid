@@ -1,998 +1,297 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MOKODOLUDUT - The First King of Bolaang Mongondow</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flipbook Dihapus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    :root {
-      --page-w: 470px;
-      --page-h: 660px;
+  html, body {
+    width: 100%;
+    height: 100%;
+    min-height: 100dvh;
+  }
 
-      /* Royal Gold, Thunder Indigo & Dumoga River Jade Palette */
-      --cream: #fbf7ee;
-      --cream-2: #ede2cc;
-      --ink: #172330;
-      --ink-soft: #384a5e;
-      --gold: #c9933b;
-      --gold-lt: #f6dca3;
-      --indigo: #1f3d59;
-      --indigo-deep: #112438;
-      --jade: #1e6357;
-      --mist-glow: #9ad1cf;
-      --book-deep: #0b1826;
-      --book-mid: #19344d;
-      --book-edge: #050c14;
-    }
+  body {
+    font-family: 'Lora', Georgia, serif;
+    background:
+      radial-gradient(circle at 50% 20%, rgba(27, 73, 92, 0.30), transparent 55%),
+      radial-gradient(circle at 50% 90%, rgba(199, 145, 58, 0.14), transparent 55%),
+      linear-gradient(170deg, #0e2834 0%, #091b24 55%, #040d12 100%);
+    color: #f4efe4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px;
+    overflow: hidden;
+    position: relative;
+  }
 
-    html, body {
-      min-height: 100%;
-    }
+  /* glow lembut di belakang */
+  body::before,
+  body::after {
+    content: '';
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::before {
+    width: 420px;
+    height: 420px;
+    top: -120px;
+    left: -100px;
+    background: radial-gradient(circle, rgba(154, 209, 204, 0.16), transparent 70%);
+    animation: floatBlob 18s ease-in-out infinite alternate;
+  }
+  body::after {
+    width: 480px;
+    height: 480px;
+    bottom: -140px;
+    right: -110px;
+    background: radial-gradient(circle, rgba(199, 145, 58, 0.16), transparent 70%);
+    animation: floatBlob 22s ease-in-out infinite alternate-reverse;
+  }
 
-    body {
-      font-family: 'Lora', Georgia, serif;
-      color: #f4efe4;
-      background:
-        radial-gradient(circle at 18% 16%, rgba(30, 99, 87, 0.30), transparent 46%),
-        radial-gradient(circle at 82% 80%, rgba(201, 147, 59, 0.22), transparent 50%),
-        radial-gradient(circle at 50% -5%, #1d3c59 0%, #0b1927 48%, #040a11 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 18px 12px 22px;
-      min-height: 100dvh;
-      overflow-x: clip;
-      position: relative;
-    }
+  @keyframes floatBlob {
+    0%   { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(40px, 30px) scale(1.12); }
+  }
 
-    body::before,
-    body::after {
-      content: '';
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(92px);
-      pointer-events: none;
-      z-index: 0;
-    }
-    body::before {
-      width: 450px;
-      height: 450px;
-      top: -120px;
-      left: -100px;
-      background: radial-gradient(circle, rgba(154, 209, 207, 0.18), transparent 70%);
-      animation: floatBlob 16s ease-in-out infinite alternate;
-    }
-    body::after {
-      width: 500px;
-      height: 500px;
-      bottom: -150px;
-      right: -120px;
-      background: radial-gradient(circle, rgba(201, 147, 59, 0.22), transparent 70%);
-      animation: floatBlob 20s ease-in-out infinite alternate-reverse;
-    }
+  /* ============ CARD ============ */
+  .card {
+    position: relative;
+    z-index: 2;
+    max-width: 640px;
+    width: 100%;
+    text-align: center;
+    padding: clamp(32px, 6vw, 56px) clamp(24px, 5vw, 48px);
+    border-radius: 18px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(27, 73, 92, 0.35), transparent 70%),
+      linear-gradient(170deg, rgba(14, 40, 52, 0.92), rgba(4, 13, 18, 0.92));
+    border: 1px solid rgba(199, 145, 58, 0.28);
+    box-shadow:
+      0 30px 80px -20px rgba(0, 0, 0, 0.9),
+      0 0 0 1px rgba(199, 145, 58, 0.10),
+      inset 0 0 60px rgba(0, 0, 0, 0.4);
+    animation: cardIn 1s cubic-bezier(.22,1,.36,1) both;
+  }
 
-    @keyframes floatBlob {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(42px, 32px) scale(1.13); }
-    }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(26px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
 
-    /* ============ HEADER ============ */
-    .site-head {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      line-height: 1;
-      width: 100%;
-    }
-    .site-head .eyebrow {
-      font-family: 'Cinzel', serif;
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.32em;
-      text-transform: uppercase;
-      color: var(--gold-lt);
-      margin-bottom: 8px;
-    }
-    .site-head h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.46rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      color: #fff8ea;
-      text-shadow: 0 4px 24px rgba(201, 147, 59, 0.32);
-    }
-    .site-head .flourish {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin: 9px auto 0;
-      width: 170px;
-      color: var(--gold);
-      font-size: 0.64rem;
-    }
-    .site-head .flourish::before,
-    .site-head .flourish::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--mist-glow), var(--gold), transparent);
-    }
+  /* ornamen atas */
+  .ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto 26px;
+    color: #c7913a;
+    font-size: 0.8rem;
+  }
+  .ornament::before,
+  .ornament::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(154, 209, 204, 0.6), rgba(199, 145, 58, 0.8), transparent);
+  }
 
-    /* ============ STAGE & BOOK ============ */
-    .book-area {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      flex: 1 1 auto;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 240px;
-    }
+  /* ikon buku */
+  .book-icon {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 22px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(circle at 35% 30%, rgba(154, 209, 204, 0.18), transparent 70%),
+      linear-gradient(160deg, #163a4a, #091b24);
+    border: 1.5px solid rgba(199, 145, 58, 0.45);
+    box-shadow:
+      0 10px 26px -10px rgba(0, 0, 0, 0.8),
+      0 0 24px rgba(199, 145, 58, 0.12);
+    animation: floatIcon 5s ease-in-out infinite;
+  }
 
-    .stage-wrap {
-      position: relative;
-      transform-origin: top left;
-      transform: scale(1);
-      flex-shrink: 0;
-    }
+  .book-icon svg {
+    width: 34px;
+    height: 34px;
+    stroke: #f6dca3;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 
-    .book {
-      position: relative;
-      width: calc(var(--page-w) * 2);
-      height: var(--page-h);
-      perspective: 2600px;
-      perspective-origin: 50% 50%;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--book-mid) 0%, var(--book-deep) 55%, var(--book-edge) 100%);
-      box-shadow:
-        0 35px 75px -20px rgba(0, 0, 0, 0.92),
-        0 0 0 1.5px rgba(201, 147, 59, 0.42),
-        0 0 0 7px rgba(5, 12, 20, 0.88),
-        inset 0 0 80px rgba(0, 0, 0, 0.65);
-      touch-action: pan-y;
-      animation: gentleFloat 6.5s ease-in-out infinite;
-    }
+  @keyframes floatIcon {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
 
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
+  /* eyebrow */
+  .eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #c7913a;
+    margin-bottom: 18px;
+  }
 
-    .book::before,
-    .book::after {
-      content: '';
-      position: absolute;
-      top: 10px;
-      bottom: 10px;
-      width: 10px;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.45;
-    }
-    .book::before {
-      left: 4px;
-      border-radius: 8px 0 0 8px;
-      background: repeating-linear-gradient(90deg, #cfd6d2 0px, #f2f5f3 1.5px, #b4beb9 3px);
-    }
-    .book::after {
-      right: 4px;
-      border-radius: 0 8px 8px 0;
-      background: repeating-linear-gradient(90deg, #b4beb9 0px, #f2f5f3 1.5px, #cfd6d2 3px);
-    }
+  /* judul utama */
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.55rem, 4.5vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    color: #fff8ea;
+    margin-bottom: 22px;
+  }
 
-    /* ============ LEAVES & PAGES ============ */
-    .leaf {
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 50%;
-      height: 100%;
-      transform-origin: left center;
-      transform-style: preserve-3d;
-      transform: rotateY(0deg);
-      transition: transform 0.9s cubic-bezier(0.38, 0.04, 0.2, 1);
-      will-change: transform;
-      cursor: pointer;
-    }
-    .leaf.flipped {
-      transform: rotateY(-180deg);
-    }
+  h1 .accent {
+    display: block;
+    margin-top: 10px;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 0.82em;
+    color: #9ad1cc;
+    letter-spacing: 0.04em;
+  }
 
-    .page {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      padding: 24px 30px 18px;
-      overflow: hidden;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      background:
-        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.86), transparent 45%),
-        radial-gradient(circle at 86% 88%, rgba(31, 61, 89, 0.10), transparent 52%),
-        radial-gradient(circle at 12% 85%, rgba(201, 147, 59, 0.09), transparent 45%),
-        linear-gradient(168deg, var(--cream) 0%, var(--cream-2) 100%);
-      color: var(--ink);
-    }
+  /* paragraf */
+  p.desc {
+    font-size: clamp(0.92rem, 2.1vw, 1.02rem);
+    line-height: 1.75;
+    color: #b7c9d1;
+    margin-bottom: 10px;
+  }
 
-    .page.front {
-      border-radius: 3px 14px 14px 3px;
-      box-shadow: inset -14px 0 24px -18px rgba(17, 36, 56, 0.65);
-    }
-    .page.back {
-      transform: rotateY(180deg);
-      border-radius: 14px 3px 3px 14px;
-      box-shadow: inset 14px 0 24px -18px rgba(17, 36, 56, 0.65);
-    }
+  p.desc strong {
+    color: #f6dca3;
+    font-weight: 600;
+  }
 
-    .page::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .page.front::before {
-      background: linear-gradient(90deg, rgba(17, 36, 56, 0.24) 0%, rgba(17, 36, 56, 0.06) 4%, rgba(255, 255, 255, 0.25) 7%, transparent 13%);
-    }
-    .page.back::before {
-      background: linear-gradient(270deg, rgba(17, 36, 56, 0.24) 0%, rgba(17, 36, 56, 0.06) 4%, rgba(255, 255, 255, 0.25) 7%, transparent 13%);
-    }
+  /* badge info */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 9px 18px;
+    border-radius: 99px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #f6dca3;
+    background: rgba(199, 145, 58, 0.10);
+    border: 1px solid rgba(199, 145, 58, 0.35);
+  }
 
-    .page::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.28;
-      background-image: radial-gradient(rgba(31, 61, 89, 0.14) 1px, transparent 0);
-      background-size: 18px 18px;
-    }
+  .badge .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c7913a;
+    box-shadow: 0 0 10px #c7913a;
+    animation: pulse 2s infinite;
+  }
 
-    .page > * {
-      position: relative;
-      z-index: 1;
-    }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.4; transform: scale(0.75); }
+  }
 
-    /* ============ TYPOGRAPHY ============ */
-    .chapter {
-      display: inline-block;
-      font-family: 'Cinzel', serif;
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      color: var(--indigo);
-      margin-bottom: 4px;
-    }
-    .chapter::after {
-      content: '';
-      display: block;
-      width: 56px;
-      height: 1.5px;
-      margin-top: 4px;
-      border-radius: 2px;
-      background: linear-gradient(90deg, var(--indigo), var(--jade), var(--gold), transparent);
-    }
+  /* ornamen bawah */
+  .foot-ornament {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #c7913a;
+    font-size: 0.7rem;
+    opacity: 0.7;
+  }
 
-    .page h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.24rem;
-      font-weight: 700;
-      line-height: 1.18;
-      color: #0f2134;
-      margin-bottom: 7px;
-    }
+  .foot-ornament::before,
+  .foot-ornament::after {
+    content: '';
+    width: 44px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(199, 145, 58, 0.6));
+  }
 
-    .page p {
-      font-size: 0.81rem;
-      font-weight: 400;
-      line-height: 1.58;
-      color: #192634;
-      text-align: justify;
-      hyphens: auto;
-      margin-bottom: 6px;
-    }
-    .page p:last-of-type { margin-bottom: 0; }
+  .foot-ornament::after {
+    background: linear-gradient(270deg, transparent, rgba(199, 145, 58, 0.6));
+  }
 
-    .story-drop::first-letter {
-      float: left;
-      font-family: 'Playfair Display', serif;
-      font-size: 2.35rem;
-      line-height: 0.82;
-      padding-top: 3px;
-      padding-right: 8px;
-      padding-bottom: 2px;
-      color: var(--indigo);
-      font-weight: 700;
-    }
+  /* responsive kecil */
+  @media (max-width: 480px) {
+    .card { padding: 30px 20px; }
+    .book-icon { width: 56px; height: 56px; }
+    .book-icon svg { width: 28px; height: 28px; }
+  }
 
-    .page-figure {
-      margin: 7px 0 0;
-      flex: 1 1 auto;
-      min-height: 105px;
-      border-radius: 11px;
-      overflow: hidden;
-      position: relative;
-      box-shadow: 0 12px 24px -12px rgba(11, 25, 39, 0.68), 0 0 0 2px rgba(201, 147, 59, 0.45);
-    }
-    .page-figure img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .page-figure:hover img { transform: scale(1.06); }
-
-    .page-num {
-      margin-top: auto;
-      padding-top: 6px;
-      font-family: 'Cinzel', serif;
-      font-size: 0.68rem !important;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      color: #5a6c7e !important;
-    }
-    .page.front .page-num { text-align: right; }
-    .page.back .page-num { text-align: left; }
-
-    .moral-box {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin: 6px 0 0;
-    }
-    .moral-item {
-      padding: 8px 12px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, rgba(31, 61, 89, 0.11), rgba(201, 147, 59, 0.09));
-      border-left: 3.5px solid var(--gold);
-    }
-    .moral-title {
-      font-family: 'Cinzel', serif;
-      font-size: 0.64rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--indigo-deep);
-      margin-bottom: 2px;
-    }
-    .moral-desc {
-      font-size: 0.78rem !important;
-      line-height: 1.5 !important;
-      color: #192634 !important;
-      margin-bottom: 0 !important;
-    }
-
-    /* ============ COVER & BACK COVER ============ */
-    .cover {
-      padding: 22px;
-      background:
-        radial-gradient(circle at 50% 15%, rgba(154, 209, 207, 0.22), transparent 55%),
-        radial-gradient(circle at 50% 90%, rgba(201, 147, 59, 0.16), transparent 55%),
-        linear-gradient(165deg, #fcfaf3 0%, #e8dec8 100%);
-    }
-    .cover-inner {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 15px 14px;
-      border: 2px solid rgba(31, 61, 89, 0.45);
-      border-radius: 12px;
-      outline: 1px solid rgba(201, 147, 59, 0.44);
-      outline-offset: 6px;
-      background: radial-gradient(circle at 50% 0%, rgba(31, 61, 89, 0.10), transparent 65%);
-    }
-    .cover .kicker {
-      font-family: 'Cinzel', serif;
-      font-size: 0.58rem;
-      font-weight: 700;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: var(--jade);
-      margin-bottom: 7px;
-    }
-    .cover-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.44rem;
-      font-weight: 700;
-      line-height: 1.16;
-      color: #0f2134;
-    }
-    .cover-sub {
-      font-size: 0.8rem !important;
-      line-height: 1.5 !important;
-      color: #384a5e !important;
-      text-align: center !important;
-      margin-top: 7px;
-    }
-    .cover-sub strong {
-      font-family: 'Cinzel', serif;
-      color: #8b601a;
-      letter-spacing: 0.06em;
-      font-weight: 700;
-    }
-
-    .ornament {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      margin: 9px 0;
-      color: var(--gold);
-      font-size: 0.76rem;
-    }
-    .ornament::before, .ornament::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(31, 61, 89, 0.55), rgba(201, 147, 59, 0.7), transparent);
-    }
-
-    .cover-figure {
-      width: 100%;
-      flex: 1 1 auto;
-      min-height: 120px;
-      margin: 4px 0 0;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 14px 28px -14px rgba(11, 25, 39, 0.75), 0 0 0 2px rgba(201, 147, 59, 0.5);
-    }
-    .cover-figure img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cover-meta {
-      margin-top: 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      font-family: 'Cinzel', serif;
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #8b601a;
-    }
-    .cover-meta strong {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.02rem;
-      letter-spacing: 0.02em;
-      text-transform: none;
-      color: #0f2134;
-    }
-
-    .back-cover {
-      padding: 22px;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(31, 61, 89, 0.16), transparent 60%),
-        linear-gradient(170deg, #fcfaf3, #e6dcc6);
-    }
-    .back-inner {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 6px;
-      padding: 18px;
-      border: 2px solid rgba(31, 61, 89, 0.45);
-      border-radius: 12px;
-      outline: 1px solid rgba(201, 147, 59, 0.35);
-      outline-offset: 6px;
-    }
-    .back-inner h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.65rem;
-      color: #0f2134;
-      margin: 4px 0;
-    }
-    .back-inner .thanks {
-      font-style: italic;
-      color: #384a5e;
-      font-size: 0.9rem;
-      margin-bottom: 4px;
-      text-align: center;
-    }
-
-    .credits-box {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .credit-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      padding: 9px 14px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, rgba(31, 61, 89, 0.12), rgba(201, 147, 59, 0.08));
-      border-left: 3.5px solid var(--indigo);
-      text-align: left;
-    }
-    .credit-row span {
-      font-family: 'Cinzel', serif;
-      font-size: 0.58rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--indigo-deep);
-      white-space: nowrap;
-    }
-    .credit-row strong {
-      font-family: 'Playfair Display', serif;
-      font-size: 0.9rem;
-      color: #0f2134;
-      text-align: right;
-    }
-
-    .back-inner .foot-note {
-      margin-top: 14px;
-      font-family: 'Cinzel', serif;
-      font-size: 0.58rem;
-      font-weight: 700;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: #8b601a;
-      text-align: center;
-    }
-
-    /* ============ CONTROLS & FOOTER ============ */
-    .controls {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(11, 25, 39, 0.75);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(201, 147, 59, 0.30);
-      box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.65);
-    }
-
-    .nav-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(201, 147, 59, 0.58);
-      background: radial-gradient(circle at 32% 26%, #244a6e, #091522);
-      color: var(--gold-lt);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.25s ease;
-    }
-    .nav-btn:hover:not(:disabled) {
-      transform: scale(1.06);
-      box-shadow: 0 0 18px rgba(154, 209, 207, 0.42);
-    }
-    .nav-btn:disabled {
-      opacity: 0.28;
-      cursor: not-allowed;
-    }
-
-    .dots {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(246, 220, 163, 0.25);
-      cursor: pointer;
-      transition: all 0.35s ease;
-    }
-    .dot.active {
-      width: 20px;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--jade), var(--gold-lt));
-    }
-
-    .credit-bar {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 4px 10px;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
-      color: #b7c6d4;
-      text-align: center;
-      padding: 0 8px;
-    }
-    .credit-bar strong { color: var(--gold-lt); font-weight: 600; }
-    .credit-bar .sep { color: rgba(201, 147, 59, 0.5); }
-
-    @media (max-width: 640px) {
-      .site-head h1 { font-size: 1.12rem; }
-      .site-head .eyebrow { font-size: 0.55rem; letter-spacing: 0.22em; }
-      .credit-bar { font-size: 0.68rem; }
-      .controls { gap: 12px; padding: 5px 10px; }
-      .nav-btn { width: 40px; height: 40px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .leaf { transition-duration: 0.01ms; }
-      .book, body::before, body::after { animation: none; }
-    }
-  </style>
+  @media (prefers-reduced-motion: reduce) {
+    .card, .book-icon, body::before, body::after, .badge .dot { animation: none; }
+  }
+</style>
 </head>
 <body>
 
-  <header class="site-head">
-    <p class="eyebrow">Folktale from Bolaang Mongondow, North Sulawesi</p>
-    <h1>MOKODOLUDUT - The First King of Bolaang Mongondow</h1>
-    <div class="flourish"><span>✦</span></div>
-  </header>
+  <main class="card">
 
-  <main class="book-area" id="bookArea">
-    <div class="stage-wrap" id="stageWrap">
-      <div class="book" id="book">
+    <div class="ornament"><span>✦</span></div>
 
-        <!-- LEAF 1: COVER + PAGE 2 -->
-        <div class="leaf">
-          <section class="page front cover">
-            <div class="cover-inner">
-              <p class="kicker">Folktale from Bolaang Mongondow, North Sulawesi</p>
-              <h2 class="cover-title">MOKODOLUDUT</h2>
-              <p class="cover-sub">
-                The First King of Bolaang Mongondow<br />
-                <strong>Bolaang Mongondow · North Sulawesi</strong>
-              </p>
-              <div class="ornament"><span>✦</span></div>
-              <figure class="cover-figure">
-                <img src="https://raw.githubusercontent.com/fengbotbotfeng-byte/urlgambar5/main/IMG-20261127-WA9698.jpg" alt="Mokodoludut - The First King of Bolaang Mongondow" />
-              </figure>
-              <div class="cover-meta">
-                <span>Created by</span>
-                <strong>Ragil Datuela</strong>
-                <span>Class XI-D</span>
-              </div>
-            </div>
-          </section>
-
-          <section class="page back">
-            <span class="chapter">Part I</span>
-            <h2>The Couple &amp; The Flood of Dumoga</h2>
-            <p class="story-drop">
-              It is told that there was a married couple, Obain and Kocino Mohod - in another version they are called Amalie and Inalie, or Kueno and Obayow.
-            </p>
-            <p>
-              They had been married for many years, loving each other, even though they had not been blessed with a child.
-            </p>
-            <p>
-              When it rained for seven days and seven nights, the Dumoga River flooded.
-            </p>
-            <p>
-              After the flood receded, they approached a bush. They heard the flapping of the wings of a Duduk bird.
-            </p>
-            <p>
-              Then they found an egg from that bird.
-            </p>
-            <p>
-              When they arrived home, they wanted to cook the egg, but they forgot. Again and again they forgot, until the egg burst and a child came out.
-            </p>
-            <p class="page-num">2</p>
-          </section>
-        </div>
-
-        <!-- LEAF 2: PAGE 3 + PAGE 4 -->
-        <div class="leaf">
-          <section class="page front">
-            <span class="chapter">Part II</span>
-            <h2>Other Versions &amp; The Storm</h2>
-            <p class="story-drop">
-              In another more complete version, it is told that the egg was found on top of the kitchen shelf / above the fireplace, when they walked along the Dumoga Molobon tributary, from the mouth of the river to the upstream.
-            </p>
-            <p>
-              There is also a version that says the egg actually came from Salamatiti, the daughter of Budolangit. Salamatiti dreamed that she was visited by an angel, then she became pregnant and gave birth to a womb in the form of an egg. The egg was thrown away, then it was found by Amalie and Inalie while the Duduk bird was incubating it.
-            </p>
-            <p>
-              The egg was kept in a basket above the kitchen. For six days they forgot to boil it. On the seventh day, there was a storm, thunder, and lightning filling the sky, heavy rain fell until it flooded. A loud explosion was heard.
-            </p>
-            <figure class="page-figure">
-              <img src="https://raw.githubusercontent.com/fengbotbotfeng-byte/urlgambar5/main/IMG-20261127-WA6914.jpg" alt="Dumoga River flood, Duduk bird, and the sacred egg" />
-            </figure>
-            <p class="page-num">3</p>
-          </section>
-
-          <section class="page back">
-            <span class="chapter">Part III</span>
-            <h2>Birth of Mokodoludut &amp; The First King</h2>
-            <p class="story-drop">
-              From the egg came out a baby boy.
-            </p>
-            <p>
-              The baby was named Mokodoludut.
-            </p>
-            <p>
-              Mokodoludut comes from the word Moko (name / symbol of royal descent) and Daludut (thunder). In another version, it means "the cause of the noisy sound of many feet walking", because many people came in crowds to see the baby.
-            </p>
-            <p>
-              Because of his miraculous birth, the Bogani agreed to appoint Mokodoludut as Punu', the first king in the Bolaang Mongondow region.
-            </p>
-            <figure class="page-figure">
-              <img src="https://raw.githubusercontent.com/fengbotbotfeng-byte/urlgambar5/main/IMG-20261127-WA3668.jpg" alt="Storm, thunder, and miraculous birth of Mokodoludut" />
-            </figure>
-            <p class="page-num">4</p>
-          </section>
-        </div>
-
-        <!-- LEAF 3: PAGE 5 + BACK COVER -->
-        <div class="leaf">
-          <section class="page front">
-            <span class="chapter">- THE END -</span>
-            <h2>Moral Value</h2>
-            <div class="moral-box">
-              <div class="moral-item">
-                <div class="moral-title">1. Patience</div>
-                <p class="moral-desc">
-                  Amalie and Inalie had been married for many years without a child, but they remained patient and loved each other. In the end, they were blessed with an extraordinary child.
-                </p>
-              </div>
-              <div class="moral-item">
-                <div class="moral-title">2. Deliberation / Consensus</div>
-                <p class="moral-desc">
-                  Mokodoludut did not become king because he was the strongest. He became king because all the Bogani agreed together through deliberation. A good leader is chosen by agreement, not by force.
-                </p>
-              </div>
-              <div class="moral-item">
-                <div class="moral-title">3. Respect Nature and Destiny</div>
-                <p class="moral-desc">
-                  The egg was found in nature, after a flood and a storm. The story teaches us that nature has its own power, and we must respect everything that comes from nature, because it can bring something great.
-                </p>
-              </div>
-            </div>
-            <figure class="page-figure">
-              <img src="https://raw.githubusercontent.com/fengbotbotfeng-byte/urlgambar5/main/IMG-20261127-WA1951.jpg" alt="Mokodoludut as Punu' and the legacy of Bolaang Mongondow" />
-            </figure>
-            <p class="page-num">5</p>
-          </section>
-
-          <section class="page back back-cover">
-            <div class="back-inner">
-              <div class="ornament"><span>✦</span></div>
-              <h2>- THE END -</h2>
-              <p class="thanks">Thank you for reading</p>
-              <div class="ornament"><span>✦</span></div>
-              <div class="credits-box">
-                <div class="credit-row">
-                  <span>Created by</span>
-                  <strong>Ragil Datuela</strong>
-                </div>
-                <div class="credit-row">
-                  <span>Class</span>
-                  <strong>XI-D</strong>
-                </div>
-                <div class="credit-row">
-                  <span>Subject</span>
-                  <strong>English</strong>
-                </div>
-                <div class="credit-row">
-                  <span>Teacher</span>
-                  <strong>Diawaty Udang</strong>
-                </div>
-              </div>
-              <p class="foot-note">Folktale from Bolaang Mongondow, North Sulawesi</p>
-            </div>
-          </section>
-        </div>
-
-      </div>
+    <div class="book-icon">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22V4.5z"/>
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <line x1="9" y1="7" x2="15" y2="7"/>
+        <line x1="9" y1="11" x2="13" y2="11"/>
+      </svg>
     </div>
+
+    <p class="eyebrow">Pemberitahuan</p>
+
+    <h1>
+      Mohon maaf flipbook ini sudah dihapus
+      oleh pemilik repo GitHub 🙏
+      <span class="accent">— halaman tidak tersedia —</span>
+    </h1>
+
+    <p class="desc">
+      File flipbook yang sebelumnya tersedia di tautan ini sudah <strong>dihapus permanen</strong> dari repositori GitHub oleh pemiliknya.
+    </p>
+    <p class="desc">
+      Jika kamu pemilik konten dan ingin memulihkannya, silakan hubungi pembuat repo. Terima kasih sudah berkunjung.
+    </p>
+
+    <div class="badge">
+      <span class="dot"></span>
+      <span>404 · Konten Tidak Ditemukan</span>
+    </div>
+
+    <div class="foot-ornament"><span>✦</span></div>
+
   </main>
 
-  <nav class="controls" aria-label="Flipbook navigation">
-    <button class="nav-btn" id="prevBtn" aria-label="Previous page">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M15 18l-6-6 6-6" />
-      </svg>
-    </button>
-    <div class="dots" id="dots" role="tablist" aria-label="Page indicators"></div>
-    <button class="nav-btn" id="nextBtn" aria-label="Next page">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 18l6-6-6-6" />
-      </svg>
-    </button>
-  </nav>
-
-  <footer class="credit-bar">
-    <span>Created by <strong>Ragil Datuela</strong></span>
-    <span class="sep">·</span>
-    <span>Class <strong>XI-D</strong></span>
-    <span class="sep">·</span>
-    <span>Subject: <strong>English</strong></span>
-    <span class="sep">·</span>
-    <span>Teacher: <strong>Diawaty Udang</strong></span>
-  </footer>
-
-  <script>
-    (function () {
-      const BOOK_W = 940;
-      const BOOK_H = 660;
-
-      const bookArea = document.getElementById('bookArea');
-      const stageWrap = document.getElementById('stageWrap');
-      const book = document.getElementById('book');
-      const leaves = Array.from(document.querySelectorAll('.leaf'));
-      const dotsWrap = document.getElementById('dots');
-      const prevBtn = document.getElementById('prevBtn');
-      const nextBtn = document.getElementById('nextBtn');
-
-      const TOTAL = leaves.length;
-      const STATES = TOTAL + 1;
-      const FLIP_MS = 900;
-
-      let current = 0;
-      let animating = false;
-
-      let audioCtx = null;
-      function ensureAudio() {
-        if (!audioCtx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return null;
-          audioCtx = new AC();
-        }
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        return audioCtx;
-      }
-
-      function playFlipSound(direction) {
-        const ctx = ensureAudio();
-        if (!ctx) return;
-        const dur = 0.22;
-        const sampleRate = ctx.sampleRate;
-        const buffer = ctx.createBuffer(1, Math.floor(sampleRate * dur), sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < data.length; i++) {
-          const t = i / data.length;
-          const env = Math.pow(1 - t, 2.5);
-          const ripple = 0.55 + 0.45 * Math.sin(t * Math.PI * 9);
-          data[i] = (Math.random() * 2 - 1) * env * ripple;
-        }
-        const src = ctx.createBufferSource();
-        src.buffer = buffer;
-        const filter = ctx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.Q.value = 1.1;
-        filter.frequency.setValueAtTime(direction > 0 ? 650 : 1300, ctx.currentTime);
-        filter.frequency.exponentialRampToValueAtTime(direction > 0 ? 1900 : 380, ctx.currentTime + dur);
-        const gain = ctx.createGain();
-        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
-        src.connect(filter);
-        filter.connect(gain);
-        gain.connect(ctx.destination);
-        src.start();
-      }
-
-      function fitBook() {
-        const rect = bookArea.getBoundingClientRect();
-        const availW = Math.max(240, rect.width - 18);
-        const availH = Math.max(180, rect.height - 16);
-        const s = Math.min(1, availW / BOOK_W, availH / BOOK_H);
-        stageWrap.style.width = Math.round(BOOK_W * s) + 'px';
-        stageWrap.style.height = Math.round(BOOK_H * s) + 'px';
-        stageWrap.style.transform = 'scale(' + s + ')';
-      }
-
-      function applyZ() {
-        leaves.forEach(function (leaf, i) {
-          leaf.style.zIndex = i < current ? String(i + 1) : String(TOTAL - i + 10);
-        });
-      }
-
-      for (let i = 0; i < STATES; i++) {
-        const d = document.createElement('button');
-        d.type = 'button';
-        d.className = 'dot';
-        d.setAttribute('aria-label', 'Go to spread ' + (i + 1));
-        d.addEventListener('click', function () { goToState(i); });
-        dotsWrap.appendChild(d);
-      }
-      const dots = Array.from(dotsWrap.children);
-
-      function updateUI() {
-        dots.forEach(function (d, i) { d.classList.toggle('active', i === current); });
-        prevBtn.disabled = current === 0;
-        nextBtn.disabled = current === TOTAL;
-      }
-
-      function goToState(target) {
-        if (animating || target === current) return;
-        animating = true;
-        playFlipSound(target > current ? 1 : -1);
-        leaves.forEach(function (leaf, i) {
-          leaf.style.zIndex = String(100 + Math.abs(current - i));
-          if (i < target) leaf.classList.add('flipped');
-          else leaf.classList.remove('flipped');
-        });
-        current = target;
-        updateUI();
-        window.setTimeout(function () { applyZ(); animating = false; }, FLIP_MS);
-      }
-
-      function flip(direction) {
-        if (animating) return;
-        if (direction > 0 && current >= TOTAL) return;
-        if (direction < 0 && current <= 0) return;
-        animating = true;
-        playFlipSound(direction);
-        const index = direction > 0 ? current : current - 1;
-        const leaf = leaves[index];
-        leaf.style.zIndex = '999';
-        if (direction > 0) { leaf.classList.add('flipped'); current++; }
-        else { leaf.classList.remove('flipped'); current--; }
-        updateUI();
-        window.setTimeout(function () { applyZ(); updateUI(); animating = false; }, FLIP_MS);
-      }
-
-      prevBtn.addEventListener('click', function () { flip(-1); });
-      nextBtn.addEventListener('click', function () { flip(1); });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); flip(1); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); flip(-1); }
-      });
-
-      book.addEventListener('click', function (e) {
-        const rect = book.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        flip(x < rect.width / 2 ? -1 : 1);
-      });
-
-      let touchStartX = null;
-      book.addEventListener('touchstart', function (e) {
-        touchStartX = e.changedTouches[0].clientX;
-      }, { passive: true });
-
-      book.addEventListener('touchend', function (e) {
-        if (touchStartX === null) return;
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        if (Math.abs(dx) > 36) flip(dx < 0 ? 1 : -1);
-        touchStartX = null;
-      }, { passive: true });
-
-      window.addEventListener('resize', fitBook);
-      window.addEventListener('orientationchange', function () { window.setTimeout(fitBook, 180); });
-
-      fitBook();
-      applyZ();
-      updateUI();
-      requestAnimationFrame(fitBook);
-    })();
-  </script>
 </body>
 </html>
