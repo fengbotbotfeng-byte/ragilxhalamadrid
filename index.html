@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flipbook Dihapus</title>
+<title>Repo Sedang Bermasalah</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
@@ -31,7 +31,6 @@
     position: relative;
   }
 
-  /* glow lembut di belakang */
   body::before,
   body::after {
     content: '';
@@ -63,7 +62,6 @@
     100% { transform: translate(40px, 30px) scale(1.12); }
   }
 
-  /* ============ CARD ============ */
   .card {
     position: relative;
     z-index: 2;
@@ -88,7 +86,6 @@
     to   { opacity: 1; transform: translateY(0) scale(1); }
   }
 
-  /* ornamen atas */
   .ornament {
     display: flex;
     align-items: center;
@@ -108,7 +105,7 @@
     background: linear-gradient(90deg, transparent, rgba(154, 209, 204, 0.6), rgba(199, 145, 58, 0.8), transparent);
   }
 
-  /* ikon buku */
+  /* ikon warning / tool */
   .book-icon {
     width: 68px;
     height: 68px;
@@ -117,7 +114,7 @@
     display: grid;
     place-items: center;
     background:
-      radial-gradient(circle at 35% 30%, rgba(154, 209, 204, 0.18), transparent 70%),
+      radial-gradient(circle at 35% 30%, rgba(199, 145, 58, 0.20), transparent 70%),
       linear-gradient(160deg, #163a4a, #091b24);
     border: 1.5px solid rgba(199, 145, 58, 0.45);
     box-shadow:
@@ -141,7 +138,6 @@
     50%      { transform: translateY(-6px); }
   }
 
-  /* eyebrow */
   .eyebrow {
     font-family: 'Cinzel', serif;
     font-size: 0.66rem;
@@ -152,7 +148,6 @@
     margin-bottom: 18px;
   }
 
-  /* judul utama */
   h1 {
     font-family: 'Playfair Display', serif;
     font-size: clamp(1.55rem, 4.5vw, 2.35rem);
@@ -165,15 +160,14 @@
 
   h1 .accent {
     display: block;
-    margin-top: 10px;
+    margin-top: 12px;
     font-style: italic;
     font-weight: 600;
-    font-size: 0.82em;
+    font-size: 0.78em;
     color: #9ad1cc;
     letter-spacing: 0.04em;
   }
 
-  /* paragraf */
   p.desc {
     font-size: clamp(0.92rem, 2.1vw, 1.02rem);
     line-height: 1.75;
@@ -186,7 +180,6 @@
     font-weight: 600;
   }
 
-  /* badge info */
   .badge {
     display: inline-flex;
     align-items: center;
@@ -218,9 +211,36 @@
     50%      { opacity: 0.4; transform: scale(0.75); }
   }
 
-  /* ornamen bawah */
-  .foot-ornament {
+  /* tanda tangan */
+  .sign {
     margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(199, 145, 58, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .sign .from {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #7d8c96;
+  }
+
+  .sign .name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.15rem, 3vw, 1.45rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #f6dca3;
+    text-shadow: 0 0 20px rgba(199, 145, 58, 0.35);
+  }
+
+  .foot-ornament {
+    margin-top: 26px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -242,7 +262,6 @@
     background: linear-gradient(270deg, transparent, rgba(199, 145, 58, 0.6));
   }
 
-  /* responsive kecil */
   @media (max-width: 480px) {
     .card { padding: 30px 20px; }
     .book-icon { width: 56px; height: 56px; }
@@ -262,31 +281,34 @@
 
     <div class="book-icon">
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 0 4 22V4.5z"/>
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-        <line x1="9" y1="7" x2="15" y2="7"/>
-        <line x1="9" y1="11" x2="13" y2="11"/>
+        <path d="M12 9v4"/>
+        <circle cx="12" cy="17" r="0.8" fill="#f6dca3" stroke="none"/>
+        <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
       </svg>
     </div>
 
-    <p class="eyebrow">Pemberitahuan</p>
+    <p class="eyebrow">Pemberitahuan Sementara</p>
 
     <h1>
-      Mohon maaf flipbook ini sudah dihapus
-      oleh pemilik repo GitHub 🙏
-      <span class="accent">— halaman tidak tersedia —</span>
+      Mohon maaf, repo GitHub lagi ada bermasalah saat ini.
+      <span class="accent">Web flipbook dan lainnya masih bermasalah 🙏🙏</span>
     </h1>
 
     <p class="desc">
-      File flipbook yang sebelumnya tersedia di tautan ini sudah <strong>dihapus permanen</strong> dari repositori GitHub oleh pemiliknya.
+      Saat ini repositori sedang mengalami gangguan teknis, sehingga <strong>flipbook dan beberapa halaman lain tidak bisa diakses</strong> untuk sementara waktu.
     </p>
     <p class="desc">
-      Jika kamu pemilik konten dan ingin memulihkannya, silakan hubungi pembuat repo. Terima kasih sudah berkunjung.
+      Kami sedang berusaha memperbaikinya secepat mungkin. Mohon bersabar dan coba lagi nanti — terima kasih atas pengertiannya.
     </p>
 
     <div class="badge">
       <span class="dot"></span>
-      <span>404 · Konten Tidak Ditemukan</span>
+      <span>Gangguan Teknis · Mohon Tunggu</span>
+    </div>
+
+    <div class="sign">
+      <span class="from">Dari</span>
+      <span class="name">USMAN</span>
     </div>
 
     <div class="foot-ornament"><span>✦</span></div>
